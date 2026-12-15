@@ -26,7 +26,7 @@ export default function Home() {
                 مشروعات معمار المرشدي
                 <span className="mt-2 block text-gold">مقدم من 5% وتقسيط حتى 10 سنين</span>
               </h1>
-              <p className="mt-5 max-w-xl text-lg text-white/80">قطامية جيت، ريحانة أفينيو، ويست كورتس، ليك فرونت، لاند مارك، وزهرة الساحل الشمالي — وفيهم وحدات استلام فوري.</p>
+              <p className="mt-5 max-w-xl text-lg text-white/80">قطامية جيت، ريحانة أفينيو، ويست كورتس، ليك فرونت، لاند مارك، وزهرة الساحل الشمالي وأكسيس أدمن — وفي المشروعات السكنية وحدات استلام فوري.</p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <WaLink msg="مرحبًا، عايز أعرف تفاصيل مشروعات معمار المرشدي" label="home-hero" className="inline-flex items-center gap-2 rounded-xl bg-wa px-6 py-3.5 font-bold"><MessageCircle className="size-5" /> واتساب</WaLink>
                 <CallLink label="home-hero" className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-6 py-3.5 font-bold backdrop-blur"><Phone className="size-5" /> <span dir="ltr">{SITE.phone}</span></CallLink>
@@ -60,8 +60,8 @@ export default function Home() {
                         {pg.projects.map((p) => (
                           <div key={p.id} className="flex flex-wrap items-center gap-2 text-sm">
                             <span className="font-bold">{p.nameAr}:</span>
-                            <span className="rounded-full bg-gold px-2.5 py-0.5 font-bold text-ink">من {p.startPrice}</span>
-                            <span className="rounded-full bg-white/15 px-2.5 py-0.5">{p.plans.map((x) => `${x.title === "استلام فوري" ? "استلام فوري " : ""}${x.down} / ${x.years} سنين`).join(" • ")}</span>
+                            <span className="rounded-full bg-gold px-2.5 py-0.5 font-bold text-ink">{p.quoteOnly ? "اطلب السعر" : `من ${p.startPrice}`}</span>
+                            <span className="rounded-full bg-white/15 px-2.5 py-0.5">{p.quoteOnly ? "مكاتب من 102 م²" : p.plans.map((x) => `${x.title === "استلام فوري" ? "استلام فوري " : ""}${x.down} / ${x.years} سنين`).join(" • ")}</span>
                           </div>
                         ))}
                       </div>

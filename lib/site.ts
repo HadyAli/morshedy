@@ -39,6 +39,8 @@ export type Project = {
   stats: { value: string; label: string }[];
   startPrice: string;
   priceNote?: string;
+  quoteOnly?: boolean;
+  administrative?: boolean;
   plans: { title: string; down: string; years: string; note: string }[];
   units: Unit[];
   lifestyle: { title: string; image: string }[];
@@ -50,6 +52,8 @@ export type Project = {
     mapQuery: string;
   };
   masterplan?: string;
+  floorplan?: string;
+  galleryLabels?: string[];
   gallery: string[];
   featureImage: string;
 };
@@ -347,6 +351,37 @@ const zahra: Project = {
   featureImage: img("zh/g6"),
 };
 
+// Axis Admin — project facts from the developer's official page; local imagery supplied by the user:
+// https://crmapp.morshedy.com/en/axisadmin
+// Commercial terms supplied by the user.
+const axisImages = [
+  img("axis/hero"), img("axis/real-3"), img("axis/real-2"), img("axis/real-7"),
+  img("axis/real-6"), img("axis/real-5"), img("axis/real-4"), img("axis/real-1"),
+  img("axis/lobby-render-1"), img("axis/lobby-render-2"),
+];
+const axis: Project = {
+  id: "axis-admin", nameAr: "أكسيس أدمن", nameEn: "AXIS ADMIN",
+  area: "القطامية – جراند جيت", hero: axisImages[0],
+  administrative: true, quoteOnly: false,
+  tagline: "مكاتب إدارية بمساحات من 102 إلى 355 م² داخل جراند جيت، بإطلالة على محور حسب الله الكفراوي.",
+  about: [
+    "أكسيس أدمن من معمار المرشدي، مبنى إداري داخل جراند جيت بالقطامية، على مساحة 2,923 م²، بتصميم معماري من المكتب الإسباني VDP.",
+    "يضم المبنى 12 طابقًا و15 وحدة إدارية في كل طابق وفق وصف المطور، بالإضافة إلى مستويين لانتظار السيارات ومنطقة تجارية بالدور الأرضي. واجهات زجاجية عاكسة تسمح بدخول الإضاءة الطبيعية إلى مساحات العمل.",
+  ],
+  stats: [{value: "102–355", label: "م² مساحات المكاتب"}, {value: "2,923", label: "م² مساحة المشروع"}, {value: "12", label: "طابقًا"}],
+  startPrice: "9 مليون", plans: [{ title: "نظام التقسيط", down: "10%", years: "6", note: "مقدم 10% وتقسيط على 6 سنوات — اطلب جدول السداد الفعلي حسب الوحدة المتاحة." }],
+  units: [
+    {name: "مكتب إداري — مساحات تبدأ من 102 م²", latin: "OFFICE SPACE", image: axisImages[1], chips: ["من 102 م²", "استفسر عن المتاح"], price: "اطلب السعر"},
+    {name: "مكتب إداري — مساحات حتى 355 م²", latin: "OFFICE SPACE", image: axisImages[2], chips: ["حتى 355 م²", "استفسر عن المتاح"], price: "اطلب السعر"},
+  ],
+  lifestyle: [{title: "تصميم معماري VDP", image: axisImages[0]}, {title: "واجهات زجاجية", image: axisImages[2]}, {title: "اللوبي — صورة حقيقية", image: axisImages[3]}, {title: "مبنى إداري متكامل", image: axisImages[4]}],
+  amenities: ["مكاتب إدارية", "مستويان للجراج", "منطقة تجارية أرضية", "واجهات زجاجية", "إضاءة طبيعية", "تصميم VDP"],
+  location: {text: "داخل جراند جيت بالقطامية، بإطلالة على محور حسب الله الكفراوي.", distances: [], nearby: ["جراند جيت", "محور حسب الله الكفراوي", "القطامية"], mapQuery: "Grand Gate Morshedy Kattameya Egypt"},
+  gallery: [...axisImages.slice(1, 8), axisImages[0], ...axisImages.slice(8)],
+  galleryLabels: ["صورة حقيقية — الواجهة", "صورة حقيقية — الواجهة", "صورة حقيقية — اللوبي", "صورة حقيقية — المبنى", "صورة حقيقية — المدخل", "صورة حقيقية — الواجهة الجانبية", "صورة حقيقية — الواجهة", "تصور معماري — الواجهة", "تصور معماري — اللوبي", "تصور معماري — اللوبي"],
+  floorplan: img("axis/floorplan"), featureImage: axisImages[1],
+};
+
 // ============================================================
 //  الصفحات
 // ============================================================
@@ -420,6 +455,19 @@ export const PAGES: LandingPage[] = [
       { q: "فين موقع زهرة؟", a: "على الكيلو 124 طريق الساحل الشمالي في العلمين، 10 دقائق من مارينا العلمين ومراسي." },
       { q: "إيه اللي يميز زهرة؟", a: "86% من المساحة لاندسكيب ومياه، و200 حمام سباحة، ولاجونات للسباحة، ومنطقة AKTI للترفيه فيها عرض دولفين وجو كارت، والستريب التجاري Northed." },
       { q: "هل زهرة للصيف بس؟", a: "لا، زهرة متصممة كوجهة للسكن طول السنة، بخدمات وشواحن سيارات كهربائية وفنادق بوتيك." },
+    ],
+  },
+  {
+    slug: "axis", title: "أكسيس أدمن القطامية | مكاتب إدارية من 9 مليون | معمار المرشدي",
+    description: "مكاتب إدارية في AXIS Admin بالقطامية من 9 مليون جنيه، مقدم 10% وتقسيط على 6 سنوات. مساحات من 102 إلى 355 م².",
+    keywords: ["اكسيس المرشدي", "أكسيس أدمن", "Axis Admin Morshedy", "مكاتب إدارية القطامية", "اكسيس معمار المرشدي"],
+    h1a: "AXIS Admin | أكسيس أدمن", h1b: "مكاتب إدارية من 9 مليون جنيه", pill: "القطامية • جراند جيت", heroImage: axis.hero, projects: [axis],
+    faq: [
+      {q: "فين موقع أكسيس أدمن؟", a: "داخل جراند جيت بالقطامية، بإطلالة على محور حسب الله الكفراوي."},
+      {q: "إيه مساحات المكاتب؟", a: "المساحات المعلنة من المطور تبدأ من 102 م² وتصل إلى 355 م²؛ تواصل لمعرفة الوحدات المتاحة حاليًا."},
+      {q: "هل يوجد مكتب بمساحة 103 متر؟", a: "يوضح مخطط الدور الأول الوحدة رقم 15 بمساحة 103 م²، تواصل للتأكد من توافرها وسعرها الحالي."},
+      {q: "إيه الأسعار وأنظمة السداد؟", a: "الأسعار تبدأ من 9 مليون جنيه، بمقدم 10% وتقسيط على 6 سنوات. تواصل لمعرفة السعر وجدول السداد الفعلي للوحدة المتاحة."},
+      {q: "هل يوجد جراج؟", a: "يضم المبنى مستويين مخصصين لانتظار السيارات وفق وصف المطور."},
     ],
   },
 ];

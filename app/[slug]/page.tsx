@@ -33,7 +33,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
 
   const links = [
     ...page.projects.map((p) => ({ href: `#${p.id}`, label: p.nameAr })),
-    { href: `#${page.projects[0].id}`, label: "الأسعار" },
+    { href: page.projects[0].quoteOnly ? "#payment" : `#${page.projects[0].id}`, label: "الأسعار" },
     { href: "#faq", label: "أسئلة شائعة" },
     { href: "#contact", label: "تواصل" },
   ];
@@ -44,7 +44,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     itemListElement: page.projects.map((p, i) => ({
       "@type": "ListItem",
       position: i + 1,
-      item: { "@type": "Residence", name: `${p.nameAr} — ${p.nameEn}`, address: p.area, url: `${SITE.domain}/${page.slug}#${p.id}` },
+      item: { "@type": p.administrative ? "Place" : "Residence", name: `${p.nameAr} — ${p.nameEn}`, address: p.area, url: `${SITE.domain}/${page.slug}#${p.id}` },
     })),
   };
 
@@ -73,7 +73,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           <MidCta
             image={page.projects[0].featureImage}
             title={`عروض ${page.projects[0].nameAr} الحالية`}
-            sub={`${page.projects[0].plans.map((x) => x.note).join(" — ")}. الأسعار تبدأ من ${page.projects[0].startPrice}.`}
+            sub={page.projects[0].quoteOnly ? "اطلب أحدث الأسعار وأنظمة السداد والمساحات المتاحة." : `${page.projects[0].plans.map((x) => x.note).join(" — ")}. الأسعار تبدأ من ${page.projects[0].startPrice}.`}
             project={projectName}
             units={allUnits}
           />
