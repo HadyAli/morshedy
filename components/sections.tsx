@@ -57,9 +57,9 @@ export function Hero({ page }: { page: LandingPage }) {
               {single.stats.map((stat) => <div key={stat.label} className="p-4 text-center"><div className="text-xs text-white/60">{stat.label}</div><div dir="ltr" className="mt-1 text-xl font-bold text-gold">{stat.value}</div></div>)}
             </div>
           ) : (
-            <div className="mt-8 grid max-w-xl grid-cols-3 divide-x divide-x-reverse divide-white/15 rounded-2xl border border-white/15 bg-white/10 backdrop-blur">
+            <div className={`mt-8 grid max-w-xl ${single.plans[0].down ? "grid-cols-3" : "grid-cols-2"} divide-x divide-x-reverse divide-white/15 rounded-2xl border border-white/15 bg-white/10 backdrop-blur`}>
               <div className="p-4 text-center"><div className="text-xs text-white/60">الأسعار تبدأ من</div><div className="mt-1 text-xl font-bold text-gold">{single.startPrice}</div></div>
-              <div className="p-4 text-center"><div className="text-xs text-white/60">مقدم يبدأ من</div><div className="mt-1 text-xl font-bold">{single.plans[0].down}</div></div>
+              {single.plans[0].down && <div className="p-4 text-center"><div className="text-xs text-white/60">مقدم يبدأ من</div><div className="mt-1 text-xl font-bold">{single.plans[0].down}</div></div>}
               <div className="p-4 text-center"><div className="text-xs text-white/60">تقسيط حتى</div><div className="mt-1 text-xl font-bold">{single.plans[0].years} سنين</div></div>
             </div>
           )}
@@ -189,17 +189,18 @@ export function ProjectBlock({ p, index, total }: { p: Project; index: number; t
             </div>
             <p className="max-w-md text-sm text-ink/60">{p.quoteOnly ? "اطلب أحدث الأسعار والمساحات المتاحة من فريق المبيعات." : <>الأسعار تبدأ من <b className="text-deep">{p.startPrice} جنيه</b>{p.priceNote ? ` (${p.priceNote})` : ""} — أسعار استرشادية قابلة للتغيير.</>}</p>
           </Reveal>
-          <div className={`mt-10 grid gap-6 sm:grid-cols-2 ${p.units.length > 2 ? "lg:grid-cols-3" : "lg:grid-cols-2"}`}>
+          <div className={`mt-10 grid gap-6 sm:grid-cols-2 ${p.id === "skyline" ? "lg:grid-cols-4" : p.units.length > 2 ? "lg:grid-cols-3" : "lg:grid-cols-2"}`}>
             {p.units.map((u, i) => (
               <Reveal key={u.name} delay={i * 100}>
                 <article className="overflow-hidden rounded-2xl bg-white ring-1 ring-ink/5 shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
                   <div className="relative h-56">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={u.image} alt={`${u.name} ${p.nameAr}`} loading="lazy" className="size-full object-cover" />
+                    <img src={u.image} alt={`${u.name} ${p.nameAr}`} loading="lazy" className={p.id === "skyline" ? "size-full object-contain bg-white" : "size-full object-cover"} />
                     <span className="latin absolute top-4 right-4 rounded-full bg-ink/70 px-3 py-1 text-[11px] text-gold backdrop-blur">{u.latin}</span>
                   </div>
                   <div className="p-6">
                     <h3 className="text-xl font-bold text-deep">{u.name}</h3>
+                    {p.id === "skyline" && <a href={u.image} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-sm font-bold text-cta underline">شوف مخطط الوحدة</a>}
                     <div className="mt-3 flex flex-wrap gap-2">
                       {u.chips.map((c) => <span key={c} className="rounded-full bg-tint px-3 py-1 text-xs font-medium text-deep">{c}</span>)}
                     </div>
@@ -227,7 +228,16 @@ export function ProjectBlock({ p, index, total }: { p: Project; index: number; t
       </section>
 
       {/* PAYMENT */}
-      {(p.quoteOnly || p.id === "axis-admin") ? (
+      {p.id === "skyline" ? (
+        <section id="payment" className="bg-deep py-20 text-white sm:py-24">
+          <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2">
+            <Reveal><span className="eyebrow">الأسعار وأنظمة السداد</span><h2 className="mt-3 text-3xl font-bold sm:text-4xl">امتلك وحدتك في <span className="text-gold">{p.nameAr}</span></h2>
+              <div className="mt-6 grid grid-cols-2 gap-4 text-center">{[{label:"السعر يبدأ من", value:p.startPrice + " جنيه"},{label:"التقسيط", value:p.plans[0].years + " سنوات"}].map(item => <div key={item.label} className="rounded-xl border border-white/15 bg-white/5 p-4"><div className="text-xs text-white/70">{item.label}</div><div className="mt-2 text-xl font-bold text-gold">{item.value}</div></div>)}</div>
+              <p className="mt-5 leading-8 text-white/75">اطلب أحدث الأسعار وجدول السداد والمقدم حسب الوحدة المتاحة.</p></Reveal>
+            <Reveal className="rounded-2xl bg-white p-6 text-ink sm:p-8"><LeadForm source="skyline-payment" units={units} project={p.nameAr} cta="ابعتلي خطة السداد" /></Reveal>
+          </div>
+        </section>
+      ) : (p.quoteOnly || p.id === "axis-admin") ? (
         <section id="payment" className="bg-deep py-20 text-white sm:py-24">
           <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2">
             <Reveal><span className="eyebrow">الأسعار وأنظمة السداد</span><h2 className="mt-3 text-3xl font-bold sm:text-4xl">اعرف تكلفة مكتبك في <span className="text-gold">{p.nameAr}</span></h2>{!p.quoteOnly && <><div className="mt-6 grid grid-cols-3 gap-2 text-center sm:gap-4">{[{label:"السعر يبدأ من", value:p.startPrice + " جنيه"},{label:"المقدم", value:p.plans[0].down},{label:"التقسيط", value:p.plans[0].years + " سنوات"}].map(item => <div key={item.label} className="rounded-xl border border-white/15 bg-white/5 p-3"><div className="text-xs text-white/70">{item.label}</div><div className="mt-2 text-lg font-bold text-gold">{item.value}</div></div>)}</div><p className="mt-4 text-white/85">مقدم يبدأ من 900,000 جنيه على سعر البداية.</p></>}<p className="mt-5 leading-8 text-white/75">اطلب أحدث قائمة أسعار وتفاصيل السداد حسب المساحة والوحدات المتاحة حاليًا.</p></Reveal>
@@ -334,6 +344,15 @@ export function ProjectBlock({ p, index, total }: { p: Project; index: number; t
         </div>
       </section>
 
+      {p.id === "skyline" && (
+        <section className="bg-cream py-16 sm:py-24">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <span className="eyebrow">المخططات</span><h2 className="mt-3 text-3xl font-bold text-deep">الماستر بلان وتوزيع الوحدات</h2>
+            <div className="mt-8 grid gap-6 md:grid-cols-2">{[{src:p.masterplan!, title:"الماستر بلان"},{src:"/images/skyline/floor-layout.webp",title:"مخطط برج A3 — الأدوار 2 إلى 10"}].map(x => <a key={x.src} href={x.src} target="_blank" rel="noopener noreferrer" className="block overflow-hidden rounded-2xl bg-white p-4 ring-1 ring-ink/10"><img src={x.src} alt={x.title} loading="lazy" className="w-full object-contain"/><h3 className="mt-3 text-center font-bold text-deep">{x.title} — اضغط للتكبير</h3></a>)}</div>
+            <p className="mt-4 text-sm text-ink/60">الصور والمخططات تصورات من البروشور، والتوافر والتفاصيل النهائية حسب المطور.</p>
+          </div>
+        </section>
+      )}
       {/* MASTERPLAN / BROCHURE MAGNET */}
       {p.masterplan && (
         <section className="relative overflow-hidden bg-ink py-20 text-white sm:py-24">
