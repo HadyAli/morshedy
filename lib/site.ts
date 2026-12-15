@@ -5,7 +5,7 @@
 export const SITE = {
   brandAr: "معمار المرشدي",
   brandEn: "MORSHEDY GROUP",
-  domain: "https://www.example.com", // ← حط الدومين هنا
+  domain: "https://www.morshedysales.com/", // ← حط الدومين هنا
   phone: "01110007892",
   phoneIntl: "+201110007892",
   whatsapp: "201110007892",
